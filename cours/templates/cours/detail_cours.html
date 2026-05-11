@@ -1,0 +1,35 @@
+{% extends 'cours/base.html' %}
+{% block title %}{{ cours.titre }} — EduPlan{% endblock %}
+{% block content %}
+<div class="mb-3">
+    <a href="{% url 'liste_cours' %}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i> Retour
+    </a>
+</div>
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h4 class="mb-0"><i class="bi bi-book"></i> {{ cours.titre }}</h4>
+        <div>
+            <a href="{% url 'modifier_cours' cours.pk %}" class="btn btn-warning btn-sm">
+                <i class="bi bi-pencil"></i> Modifier
+            </a>
+            <a href="{% url 'supprimer_cours' cours.pk %}" class="btn btn-danger btn-sm">
+                <i class="bi bi-trash"></i> Supprimer
+            </a>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>Professeur :</strong> {{ cours.professeur|default:"Non assigné" }}</p>
+                <p><strong>Classe :</strong> {{ cours.classe }}</p>
+                <p><strong>Date de début :</strong> {{ cours.date_debut|date:"d F Y" }}</p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Syllabus / Objectifs :</strong></p>
+                <p class="text-muted">{{ cours.description|default:"Aucune description."|linebreaks }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
